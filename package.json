@@ -30,7 +30,11 @@
     "@radix-ui/react-toggle": "^1.1.10",
     "@radix-ui/react-tooltip": "^1.2.8",
     "@stripe/react-stripe-js": "^2.7.1",
+<<<<<<< HEAD
     "@stripe/stripe-js": "^4.10.0",
+=======
+    "@stripe/stripe-js": "4.1.0",
+>>>>>>> 297cab7c679f5d74db174a399779c13121df8403
     "@tanstack/react-table": "^8.21.3",
     "@tiptap/extension-placeholder": "^3.7.2",
     "@tiptap/react": "^3.7.2",
