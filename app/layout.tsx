@@ -1,8 +1,17 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Roboto } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+import Nav from "@/app/components/navigation/nav";
+import { cn } from "@/lib/utils";
+
+import Toaster from "@/app/components/ui/toaster";
+import { ThemeProvider } from "./components/providers/theme-providers";
+
+const roboto = Roboto({
+  weight: ["400", "500", "700", "900"],
+  subsets: ["latin"],
+});
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -15,8 +24,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={inter.className}>{children}</body>
+    <html lang="en" suppressHydrationWarning>
+      <body className={roboto.className}>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          <div className="flex-grow px-6 md:px-12 mx-auto max-w-8xl">
+            <Nav />
+            <Toaster />
+            {children}
+          </div>
+        </ThemeProvider>
+      </body>
     </html>
   );
 }

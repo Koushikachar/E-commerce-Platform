@@ -1,0 +1,40 @@
+"use server";
+
+import { ProductSchema } from "@/app/types/product-schema";
+import { actionClient } from "@/lib/action";
+import { db } from "..";
+import { products } from "../schema";
+import { eq } from "drizzle-orm";
+import { revalidatePath } from "next/cache";
+
+export const createProduct = actionClient
+  .schema(ProductSchema)
+  .action(async ({ parsedInput: { title, description, price, id } }) => {
+    try {
+      if (id) {
+        const currentProduct = await db.query.products.findFirst({
+          where: eq(products.id, id),
+        });
+        if (!currentProduct) return { error: "Product not found" };
+        const editedProduct = await db
+          .update(products)
+          .set({ description, price, title })
+          .where(eq(products.id, id))
+          .returning();
+        revalidatePath("/dashboard/products");
+        return {
+          success: `Product ${editedProduct[0].title} has been edited`,
+        };
+      }
+      if (!id) {
+        const newProduct = await db
+          .insert(products)
+          .values({ description, price, title })
+          .returning();
+        revalidatePath("/dashboard/products");
+        return { success: `product ${newProduct[0].title} has been created` };
+      }
+    } catch (err) {
+      return { error: JSON.stringify(err) };
+    }
+  });
