@@ -150,6 +150,8 @@ export default function ProductForm() {
                         placeholder="Your Price in Usd"
                         step="0.1"
                         min={0}
+                        value={field.value ?? ""}
+                        onChange={(e) => field.onChange(e.target.valueAsNumber)}
                       />
                     </div>
                   </FormControl>

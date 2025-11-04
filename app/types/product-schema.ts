@@ -8,8 +8,5 @@ export const ProductSchema = z.object({
   description: z.string().min(40, {
     message: "Description must be at least 40 characters long",
   }),
-  price: z.coerce
-    .number({ error: "price must be a number" })
-
-    .positive({ message: "Price must be positive" }),
+  price: z.number().min(0, "Price must be a positive number"),
 });
